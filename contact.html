@@ -468,6 +468,13 @@
   @media (max-width: 768px) {
     .nav-hamburger { display: flex; align-items: center; }
   }
+
+  /* Switch to the menu button a little earlier so the longer nav never overflows */
+  @media (max-width: 900px) {
+    nav { gap: 0; }
+    .nav-links { display: none; }
+    .nav-hamburger { display: flex; align-items: center; }
+  }
 </style>
 </head>
 <body>
@@ -482,6 +489,7 @@
     <li><a href="consortium.html">Consortium</a></li>
     <li><a href="experts.html">Experts</a></li>
     <li><a href="events.html">Events</a></li>
+    <li><a href="bestpractices.html">RFA Best Practices</a></li>
     <li><a href="resources.html">Resources</a></li>
     <li><a href="contact.html" class="active nav-cta">Get in Touch</a></li>
   </ul>
@@ -493,6 +501,7 @@
   <a href="consortium.html">Consortium</a>
   <a href="experts.html">Experts</a>
   <a href="events.html">Events</a>
+  <a href="bestpractices.html">RFA Best Practices</a>
   <a href="resources.html">Resources</a>
   <a href="contact.html" class="mobile-cta">Get in Touch</a>
 </div>

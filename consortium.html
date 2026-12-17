@@ -691,6 +691,13 @@
   @media (max-width: 768px) {
     .nav-hamburger { display: flex; align-items: center; }
   }
+
+  /* Switch to the menu button a little earlier so the longer nav never overflows */
+  @media (max-width: 900px) {
+    nav { gap: 0; }
+    .nav-links { display: none; }
+    .nav-hamburger { display: flex; align-items: center; }
+  }
 </style>
 </head>
 <body>
@@ -705,6 +712,7 @@
     <li><a href="consortium.html" class="active">Consortium</a></li>
     <li><a href="experts.html">Experts</a></li>
     <li><a href="events.html">Events</a></li>
+    <li><a href="bestpractices.html">RFA Best Practices</a></li>
     <li><a href="resources.html">Resources</a></li>
     <li><a href="contact.html" class="nav-cta">Get in Touch</a></li>
   </ul>
@@ -718,6 +726,7 @@
   <a href="consortium.html" class="active">Consortium</a>
   <a href="experts.html">Experts</a>
   <a href="events.html">Events</a>
+  <a href="bestpractices.html">RFA Best Practices</a>
   <a href="resources.html">Resources</a>
   <a href="contact.html" class="mobile-cta">Get in Touch</a>
 </div>
@@ -863,7 +872,7 @@
       <button onclick="showPerksTab('perks-board')" id="pbtn-board" style="padding:0.55rem 1.1rem; border:none; border-radius:6px 6px 0 0; font-family:'DM Sans',sans-serif; font-size:0.875rem; font-weight:500; cursor:pointer; background:var(--teal-400); color:#fff; transition:background 0.2s;">Board &amp; Governance</button>
       <button onclick="showPerksTab('perks-focused')" id="pbtn-focused" style="padding:0.55rem 1.1rem; border:none; border-radius:6px 6px 0 0; font-family:'DM Sans',sans-serif; font-size:0.875rem; font-weight:500; cursor:pointer; background:var(--gray-100); color:var(--gray-700); transition:background 0.2s;">Focused Projects</button>
       <button onclick="showPerksTab('perks-services')" id="pbtn-services" style="padding:0.55rem 1.1rem; border:none; border-radius:6px 6px 0 0; font-family:'DM Sans',sans-serif; font-size:0.875rem; font-weight:500; cursor:pointer; background:var(--gray-100); color:var(--gray-700); transition:background 0.2s;">Services</button>
-      <button onclick="showPerksTab('perks-udbp')" id="pbtn-udbp" style="padding:0.55rem 1.1rem; border:none; border-radius:6px 6px 0 0; font-family:'DM Sans',sans-serif; font-size:0.875rem; font-weight:500; cursor:pointer; background:var(--gray-100); color:var(--gray-700); transition:background 0.2s;">RA BP Access</button>
+      <button onclick="showPerksTab('perks-udbp')" id="pbtn-udbp" style="padding:0.55rem 1.1rem; border:none; border-radius:6px 6px 0 0; font-family:'DM Sans',sans-serif; font-size:0.875rem; font-weight:500; cursor:pointer; background:var(--gray-100); color:var(--gray-700); transition:background 0.2s;">RFA Best Practices Access</button>
       <button onclick="showPerksTab('perks-branding')" id="pbtn-branding" style="padding:0.55rem 1.1rem; border:none; border-radius:6px 6px 0 0; font-family:'DM Sans',sans-serif; font-size:0.875rem; font-weight:500; cursor:pointer; background:var(--gray-100); color:var(--gray-700); transition:background 0.2s;">Digital Branding</button>
     </div>
 
@@ -916,13 +925,13 @@
           </tr></thead>
           <tbody>
             <tr style="background:var(--gray-50); border-bottom:1px solid var(--gray-100);"><td style="padding:0.7rem 1rem; color:var(--gray-800);">Expert office hours</td><td style="text-align:center; padding:0.7rem 1rem; font-weight:600; color:var(--gray-900);">15 hrs</td><td style="text-align:center; padding:0.7rem 1rem; font-weight:600; color:var(--gray-900);">5 hrs</td><td style="text-align:center; padding:0.7rem 1rem; font-weight:600; color:var(--gray-900);">2 office hours</td></tr>
-            <tr style="border-bottom:1px solid var(--gray-100);"><td style="padding:0.7rem 1rem; color:var(--gray-800);">RA BP overview training video</td><td style="text-align:center; color:var(--teal-400);"><i class="fa-solid fa-check"></i></td><td style="text-align:center; color:var(--teal-400);"><i class="fa-solid fa-check"></i></td><td style="text-align:center; color:var(--teal-400);"><i class="fa-solid fa-check"></i></td></tr>
-            <tr style="background:var(--gray-50);"><td style="padding:0.7rem 1rem; color:var(--gray-800);">How-to video on using RA BP</td><td style="text-align:center; color:var(--teal-400);"><i class="fa-solid fa-check"></i></td><td style="text-align:center; color:var(--teal-400);"><i class="fa-solid fa-check"></i></td><td style="text-align:center; color:var(--teal-400);"><i class="fa-solid fa-check"></i></td></tr>
+            <tr style="border-bottom:1px solid var(--gray-100);"><td style="padding:0.7rem 1rem; color:var(--gray-800);">RFA Best Practices overview training video</td><td style="text-align:center; color:var(--teal-400);"><i class="fa-solid fa-check"></i></td><td style="text-align:center; color:var(--teal-400);"><i class="fa-solid fa-check"></i></td><td style="text-align:center; color:var(--teal-400);"><i class="fa-solid fa-check"></i></td></tr>
+            <tr style="background:var(--gray-50);"><td style="padding:0.7rem 1rem; color:var(--gray-800);">How-to video on using the RFA Best Practices</td><td style="text-align:center; color:var(--teal-400);"><i class="fa-solid fa-check"></i></td><td style="text-align:center; color:var(--teal-400);"><i class="fa-solid fa-check"></i></td><td style="text-align:center; color:var(--teal-400);"><i class="fa-solid fa-check"></i></td></tr>
           </tbody>
         </table>
       </div>
 
-      <!-- RA BP ACCESS -->
+      <!-- RFA BEST PRACTICES ACCESS -->
       <div id="perks-udbp" style="display:none; overflow-x:auto;">
         <table style="width:100%; border-collapse:collapse; font-size:0.85rem;">
           <thead><tr style="background:var(--gray-50);">

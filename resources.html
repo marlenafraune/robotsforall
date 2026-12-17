@@ -540,6 +540,13 @@
   @media (max-width: 768px) {
     .nav-hamburger { display: flex; align-items: center; }
   }
+
+  /* Switch to the menu button a little earlier so the longer nav never overflows */
+  @media (max-width: 900px) {
+    nav { gap: 0; }
+    .nav-links { display: none; }
+    .nav-hamburger { display: flex; align-items: center; }
+  }
 </style>
 </head>
 <body>
@@ -554,6 +561,7 @@
     <li><a href="consortium.html">Consortium</a></li>
     <li><a href="experts.html">Experts</a></li>
     <li><a href="events.html">Events</a></li>
+    <li><a href="bestpractices.html">RFA Best Practices</a></li>
     <li><a href="resources.html" class="active">Resources</a></li>
     <li><a href="contact.html" class="nav-cta">Get in Touch</a></li>
   </ul>
@@ -565,6 +573,7 @@
   <a href="consortium.html">Consortium</a>
   <a href="experts.html">Experts</a>
   <a href="events.html">Events</a>
+  <a href="bestpractices.html">RFA Best Practices</a>
   <a href="resources.html" class="active">Resources</a>
   <a href="contact.html" class="mobile-cta">Get in Touch</a>
 </div>
@@ -610,8 +619,8 @@
         </span>
       </a>
 
-      <!-- Accessibility Guidelines — Coming Soon -->
-      <div class="resource-card">
+      <!-- RFA Best Practices — Available Now -->
+      <a href="bestpractices.html" class="resource-card">
         <div class="resource-card-top">
           <svg class="resource-illustration" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Accessibility guidelines illustration">
             <rect x="14" y="8" width="38" height="50" rx="4" fill="#E1F5EE" stroke="#9FE1CB" stroke-width="1.5"/>
@@ -622,11 +631,14 @@
             <circle cx="54" cy="54" r="14" fill="#1D9E75"/>
             <polyline points="47,54 52,59 62,49" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
           </svg>
-          <span class="resource-badge soon">Coming Soon</span>
+          <span class="resource-badge live">Available Now</span>
         </div>
-        <h3>Robot Accessibility Guidelines</h3>
-        <p>Our flagship resource — a practical, research-backed set of guidelines for designing and deploying robots that are accessible to people of all abilities. Currently in development.</p>
-      </div>
+        <h3>RFA Best Practices</h3>
+        <p>Our flagship resource — a practical, research-backed set of guidelines for designing and deploying robots that are accessible to people of all abilities. Iteratively released. Stay tuned for our more detailed release in early 2027.</p>
+        <span class="resource-link">
+          View the best practices <i class="fa-solid fa-arrow-right" style="font-size:0.75em;"></i>
+        </span>
+      </a>
 
       <!-- High-Level Reports — Future -->
       <div class="resource-card">

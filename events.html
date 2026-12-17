@@ -600,6 +600,13 @@
   @media (max-width: 768px) {
     .nav-hamburger { display: flex; align-items: center; }
   }
+
+  /* Switch to the menu button a little earlier so the longer nav never overflows */
+  @media (max-width: 900px) {
+    nav { gap: 0; }
+    .nav-links { display: none; }
+    .nav-hamburger { display: flex; align-items: center; }
+  }
 </style>
 </head>
 <body>
@@ -614,6 +621,7 @@
     <li><a href="consortium.html">Consortium</a></li>
     <li><a href="experts.html">Experts</a></li>
     <li><a href="events.html" class="active">Events</a></li>
+    <li><a href="bestpractices.html">RFA Best Practices</a></li>
     <li><a href="resources.html">Resources</a></li>
     <li><a href="contact.html" class="nav-cta">Get in Touch</a></li>
   </ul>
@@ -625,6 +633,7 @@
   <a href="consortium.html">Consortium</a>
   <a href="experts.html">Experts</a>
   <a href="events.html" class="active">Events</a>
+  <a href="bestpractices.html">RFA Best Practices</a>
   <a href="resources.html">Resources</a>
   <a href="contact.html" class="mobile-cta">Get in Touch</a>
 </div>
@@ -650,16 +659,16 @@
 
     <div class="conference-card" style="background: linear-gradient(135deg, var(--teal-600) 0%, var(--teal-800) 100%); border: 2px dashed rgba(255,255,255,0.3);">
       <div class="conference-date-block">
-        <span class="conference-date-month">2026</span>
-        <span class="conference-date-day" style="font-size:1.1rem;">TBA</span>
+        <span class="conference-date-month">Early</span>
+        <span class="conference-date-day" style="font-size:1.1rem;">2027</span>
       </div>
       <div class="conference-content">
         <div class="conference-badge">
-          <i class="fa-solid fa-pen-ruler"></i> Workshop
+          <i class="fa-solid fa-pen-ruler"></i> Workshops
         </div>
-        <div class="conference-title">Human-Robot Interaction Best Practices Workshop</div>
+        <div class="conference-title">RFA Best Practices Workshops</div>
         <p class="conference-desc">
-          We are planning an in-person workshop to collaboratively advance our Universal Design Best Practices for Human-Robot Interaction (UDBP-HRI). Participants from research, industry, and the disability community will come together to review, critique, and refine the guidelines. Date and location to be announced — <a href="contact.html" style="color: rgba(255,255,255,0.85); text-decoration: underline;">get in touch</a> if you'd like to be notified or get involved.
+          We are planning in-person and online workshops to collaboratively advance our <a href="bestpractices.html" style="color: rgba(255,255,255,0.85); text-decoration: underline;">Robots For All (RFA) Best Practices</a>. Participants from research, industry, and the disability community will come together to review, critique, and refine the guidelines. Dates and locations to be announced — <a href="contact.html" style="color: rgba(255,255,255,0.85); text-decoration: underline;">get in touch</a> if you'd like to be notified or get involved.
         </p>
         <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
           <a href="contact.html" class="conference-cta">
@@ -678,6 +687,43 @@
     <p class="section-label">Past events</p>
     <h2>Where we've been</h2>
     <p class="section-intro">A record of conferences and events where Robots for All has presented, connected with partners, and built the community.</p>
+
+    <!-- Humanoids 2026 special session -->
+    <div class="conference-card" style="opacity: 0.85;">
+      <div class="conference-date-block">
+        <span class="conference-date-month">Dec 2026</span>
+        <span class="conference-date-day">7</span>
+      </div>
+      <div class="conference-content">
+        <div class="conference-badge">
+          <i class="fa-solid fa-location-dot"></i> Santa Clara, California
+        </div>
+        <div class="conference-title">Special Session: Standards for Human-Robot Interaction for Humanoids (HRI4Humanoids) &mdash; IEEE-RAS Humanoids 2026</div>
+        <p class="conference-desc">
+          We co-organized this special session on human-robot interaction standards for humanoid robots, held December 7, 2026 at the Santa Clara Convention Center. Researchers, industry members, and standards experts discussed what HRI standards humanoid robots will need, including accessibility.
+        </p>
+        <div class="conference-desc">
+          <strong style="color:#fff; font-weight:500;">Session chairs:</strong>
+          <ul style="list-style:none; margin-top:0.4rem; display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:0.2rem 1.5rem;">
+            <li>Ross Mead, Semio</li>
+            <li>Saad Elbeleidy, Semio Community</li>
+            <li>Marlena Fraune, Robots for All</li>
+            <li>Sawyer Collins, Robots for All</li>
+            <li>Casey Kennington, Boise State University</li>
+            <li>Benjamin Beiter, NIST</li>
+            <li>Jeremy Marvel, NIST</li>
+            <li>Shelly Bagchi, NIST</li>
+            <li>Megan Zimmerman, NIST</li>
+            <li>Kamel Saidi, NIST</li>
+          </ul>
+        </div>
+        <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+          <a href="https://2026.ieee-humanoids.org/special-sessions/" target="_blank" class="conference-cta" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);">
+            Session Details <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.8em;"></i>
+          </a>
+        </div>
+      </div>
+    </div>
 
     <div class="conference-card" style="opacity: 0.85;">
       <div class="conference-date-block">
@@ -719,8 +765,7 @@
           <p>Full consortium members meet to discuss accessibility guideline updates and directions, share feedback, and prioritize research directions for membership-fee-funded research.</p>
         </div>
         <div class="event-meta">
-          <span class="event-status upcoming">Upcoming</span>
-          <span class="event-date">Next: July 2026</span>
+          <span class="event-status upcoming">Quarterly</span>
         </div>
       </div>
  
@@ -728,7 +773,7 @@
         <div class="event-icon"><i class="fa-solid fa-pen-ruler"></i></div>
         <div class="event-body">
           <h3>Accessibility Guideline Workshop</h3>
-          <p>In-person workshops to collaboratively advance and refine robot accessibility guidelines. Details for the next workshop will be announced soon.</p>
+          <p>In-person and online workshops to collaboratively advance and refine the RFA Best Practices. Details for the next workshop will be announced soon.</p>
         </div>
         <div class="event-meta">
           <span class="event-status soon">Coming Soon</span>

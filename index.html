@@ -1,6 +1,3 @@
-
-
-Index · HTML
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -495,6 +492,13 @@ Index · HTML
   @media (max-width: 768px) {
     .nav-hamburger { display: flex; align-items: center; }
   }
+
+  /* Switch to the menu button a little earlier so the longer nav never overflows */
+  @media (max-width: 900px) {
+    nav { gap: 0; }
+    .nav-links { display: none; }
+    .nav-hamburger { display: flex; align-items: center; }
+  }
 </style>
 </head>
 <body>
@@ -509,6 +513,7 @@ Index · HTML
     <li><a href="consortium.html">Consortium</a></li>
     <li><a href="experts.html">Experts</a></li>
     <li><a href="events.html">Events</a></li>
+    <li><a href="bestpractices.html">RFA Best Practices</a></li>
     <li><a href="resources.html">Resources</a></li>
     <li><a href="contact.html" class="nav-cta">Get in Touch</a></li>
   </ul>
@@ -520,6 +525,7 @@ Index · HTML
   <a href="consortium.html">Consortium</a>
   <a href="experts.html">Experts</a>
   <a href="events.html">Events</a>
+  <a href="bestpractices.html">RFA Best Practices</a>
   <a href="resources.html">Resources</a>
   <a href="contact.html" class="mobile-cta">Get in Touch</a>
 </div>
@@ -662,14 +668,20 @@ Index · HTML
         <div class="step-desc">Find us at conferences, workshops, and community events near you.</div>
         <span class="step-arrow"><i class="fa-solid fa-arrow-right"></i></span>
       </a>
-      <a href="resources.html" class="step-card">
+      <a href="bestpractices.html" class="step-card">
         <div class="step-num">05</div>
+        <div class="step-title">RFA Best Practices</div>
+        <div class="step-desc">See the latest version of our robot accessibility best practices, updated as the work develops.</div>
+        <span class="step-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+      <a href="resources.html" class="step-card">
+        <div class="step-num">06</div>
         <div class="step-title">Resources</div>
         <div class="step-desc">Peruse our research, guides, toolkits, and publications on inclusive robotics.</div>
         <span class="step-arrow"><i class="fa-solid fa-arrow-right"></i></span>
       </a>
       <a href="contact.html" class="step-card">
-        <div class="step-num">06</div>
+        <div class="step-num">07</div>
         <div class="step-title">Get in Touch</div>
         <div class="step-desc">Schedule a personalized consultation about how Robots for All can transform your products.</div>
         <span class="step-arrow"><i class="fa-solid fa-arrow-right"></i></span>
