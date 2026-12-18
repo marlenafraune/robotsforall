@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Robots For All (RFA) Best Practices</title>
+<link rel="icon" type="image/png" href="img/logo/faviconColour.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --teal-50: #E1F5EE;
+    --teal-100: #9FE1CB;
+    --teal-400: #1D9E75;
+    --teal-600: #0F6E56;
+    --teal-800: #085041;
+    --teal-900: #04342C;
+    --gray-50: #F1EFE8;
+    --gray-100: #D3D1C7;
+    --gray-200: #B4B2A9;
+    --gray-400: #888780;
+    --gray-600: #5F5E5A;
+    --gray-800: #444441;
+    --gray-900: #2C2C2A;
+    --white: #FAFAF8;
+    --nav-height: 68px;
+    --amber-50: #FAEEDA;
+    --amber-100: #FAC775;
+    --amber-400: #BA7517;
+    --amber-600: #854F0B;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    color: var(--gray-800);
+    background: var(--white);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+    nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: var(--nav-height);
+    background: #000000;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    padding: 0 2.5rem;
+    gap: 2.5rem;
+  }
+
+  .nav-logo {
+    text-decoration: none;
+    margin-right: auto;
+    display: flex;
+    align-items: center;
+  }
+
+  .nav-logo img {
+    height: 108px;
+    width: auto;
+    display: block;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: rgba(255,255,255,0.75);
+    padding: 0.4rem 0.75rem;
+    border-radius: 6px;
+    transition: color 0.2s, background 0.2s;
+    white-space: nowrap;
+  }
+
+  .nav-links a:hover,
+  .nav-links a:hover { color: #ffffff; background: rgba(255,255,255,0.1); }
+  .nav-links a.active { color: #ffffff; font-weight: 600; border-bottom: 2px solid var(--teal-400); border-radius: 0; padding-bottom: 0.25rem; }
+
+
+  .nav-cta {
+    background: var(--teal-400) !important;
+    color: #fff !important;
+    padding: 0.45rem 1.1rem !important;
+    border-radius: 6px;
+    font-weight: 500 !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--teal-600) !important; }
+
+  /* ── PAGE HERO ── */
+  .page-hero {
+    padding: calc(var(--nav-height) + 5rem) 2rem 5rem;
+    background: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .page-hero-bg {
+    position: absolute;
+    top: 0; right: 0;
+    width: 480px; height: 480px;
+    background: var(--teal-50);
+    border-radius: 50%;
+    transform: translate(30%, -30%);
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  .page-hero .container { position: relative; z-index: 1; }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal-600);
+    background: var(--teal-50);
+    border: 1px solid var(--teal-100);
+    padding: 0.35rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+  }
+
+  .eyebrow::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--teal-400);
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 800;
+    font-size: clamp(2.4rem, 5vw, 3.75rem);
+    color: var(--gray-900);
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+    margin-bottom: 1.25rem;
+    max-width: 720px;
+  }
+
+  h1 em { font-style: normal; color: var(--teal-400); }
+
+  .page-hero-sub {
+    font-size: 1.1rem;
+    color: var(--gray-600);
+    max-width: 580px;
+    font-weight: 300;
+    line-height: 1.75;
+  }
+
+  /* ── SHARED ── */
+  section { padding: 5.5rem 2rem; }
+  .container { max-width: 1060px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--teal-600);
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: clamp(1.6rem, 3vw, 2.25rem);
+    color: var(--gray-900);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+
+  .section-intro {
+    font-size: 1.025rem;
+    color: var(--gray-600);
+    max-width: 620px;
+    line-height: 1.75;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+
+  /* ── RESOURCE CARDS ── */
+  .resource-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .resource-card {
+    background: var(--white);
+    border: 1px solid var(--gray-100);
+    border-radius: 12px;
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  a.resource-card:hover {
+    border-color: var(--teal-400);
+    transform: translateY(-2px);
+  }
+
+  .resource-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .resource-icon {
+    width: 40px; height: 40px;
+    background: var(--teal-50);
+    border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--teal-600);
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .resource-icon.coming {
+    background: var(--gray-50);
+    color: var(--gray-400);
+  }
+
+  .resource-illustration {
+    width: 80px;
+    height: 80px;
+    flex-shrink: 0;
+  }
+
+  .resource-badge {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.7rem;
+    border-radius: 100px;
+    flex-shrink: 0;
+  }
+
+  .resource-badge.live {
+    background: var(--teal-50);
+    color: var(--teal-600);
+    border: 1px solid var(--teal-100);
+  }
+
+  .resource-badge.soon {
+    background: var(--amber-50);
+    color: var(--amber-600);
+    border: 1px solid var(--amber-100);
+  }
+
+  .resource-badge.future {
+    background: var(--gray-50);
+    color: var(--gray-400);
+    border: 1px solid var(--gray-100);
+  }
+
+  .resource-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--gray-900);
+    line-height: 1.3;
+  }
+
+  .resource-card p {
+    font-size: 0.875rem;
+    color: var(--gray-600);
+    line-height: 1.65;
+    flex: 1;
+  }
+
+  .resource-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--teal-600);
+    margin-top: 0.25rem;
+  }
+
+
+  /* ── BEST PRACTICES ── */
+  .bp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.25rem;
+  }
+  .bp-card {
+    background: var(--white);
+    border: 1px solid var(--gray-100);
+    border-radius: 12px;
+    padding: 1.75rem;
+  }
+  .bp-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--gray-900);
+    margin-bottom: 0.35rem;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+  .bp-card h3 .resource-icon { width: 34px; height: 34px; font-size: 0.85rem; }
+  .bp-summary {
+    font-size: 0.9rem;
+    color: var(--gray-600);
+    margin-bottom: 1rem;
+    line-height: 1.6;
+  }
+  .bp-list {
+    list-style: none;
+    border-top: 1px solid var(--gray-100);
+    padding-top: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .bp-list li {
+    font-size: 0.875rem;
+    color: var(--gray-800);
+    line-height: 1.5;
+    padding-left: 1.1rem;
+    position: relative;
+  }
+  .bp-list li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0.5em;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--teal-400);
+  }
+  .bp-license {
+    margin-top: 3rem;
+    font-size: 0.85rem;
+    color: var(--gray-600);
+    line-height: 1.7;
+    border-top: 1px solid var(--gray-100);
+    padding-top: 1.5rem;
+    max-width: 760px;
+  }
+  .bp-license a { color: var(--teal-600); }
+  .bp-users {
+    margin-top: 2.5rem;
+    background: var(--teal-50);
+    border-left: 3px solid var(--teal-400);
+    border-radius: 0 8px 8px 0;
+    padding: 1.25rem 1.5rem;
+    max-width: 760px;
+  }
+  .bp-users h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--teal-900);
+    margin-bottom: 0.35rem;
+  }
+  .bp-users p { font-size: 0.9rem; color: var(--teal-800); line-height: 1.65; }
+  .bp-refs { margin-top: 2rem; max-width: 760px; }
+  .bp-refs h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--gray-900);
+    margin-bottom: 0.6rem;
+  }
+  .bp-refs ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .bp-refs li {
+    font-size: 0.85rem;
+    color: var(--gray-600);
+    line-height: 1.6;
+    padding-left: 1.5rem;
+    text-indent: -1.5rem;
+    overflow-wrap: anywhere;
+  }
+  .bp-refs a { color: var(--teal-600); }
+  .bp-stay {
+    margin-top: 2rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--teal-600);
+  }
+
+  /* ── EXTERNAL LINKS SECTION ── */
+  #external {
+    background: var(--gray-50);
+    border-top: 1px solid var(--gray-100);
+    border-bottom: 1px solid var(--gray-100);
+  }
+
+  .link-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .link-subheading {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--gray-900);
+    margin-bottom: 0.75rem;
+  }
+
+  .link-subgroup {
+    margin-bottom: 2.5rem;
+  }
+
+  .link-subgroup:last-child {
+    margin-bottom: 0;
+  }
+
+  .link-row {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    background: var(--white);
+    border: 1px solid var(--gray-100);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .link-row:hover {
+    border-color: var(--teal-400);
+    transform: translateY(-1px);
+  }
+
+  .link-row-icon {
+    width: 40px; height: 40px;
+    background: var(--teal-50);
+    border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--teal-600);
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .link-row-body { flex: 1; }
+
+  .link-row-body h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--gray-900);
+    margin-bottom: 0.2rem;
+  }
+
+  .link-row-body p {
+    font-size: 0.875rem;
+    color: var(--gray-600);
+    line-height: 1.5;
+  }
+
+  .link-row-arrow {
+    color: var(--gray-300);
+    font-size: 0.9rem;
+    transition: color 0.2s;
+  }
+
+  .link-row:hover .link-row-arrow { color: var(--teal-400); }
+
+  /* ── NEXT STEPS ── */
+  #nextsteps {
+    background: var(--gray-900);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 5.5rem 2rem;
+  }
+
+  #nextsteps h2 { color: #fff; }
+  #nextsteps .section-label { color: var(--teal-100); }
+  #nextsteps .section-intro { color: var(--gray-200); }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .step-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 1.75rem;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s;
+    position: relative;
+  }
+
+  .step-card:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: var(--teal-400);
+    transform: translateY(-2px);
+  }
+
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--teal-400);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.75rem;
+  }
+
+  .step-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 0.4rem;
+  }
+
+  .step-desc { font-size: 0.875rem; color: var(--gray-200); line-height: 1.6; }
+
+  .step-arrow {
+    position: absolute;
+    top: 1.5rem; right: 1.5rem;
+    color: var(--gray-400);
+    font-size: 0.85rem;
+    transition: color 0.2s;
+  }
+  .step-card:hover .step-arrow { color: var(--teal-400); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--gray-900);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 2.5rem 2rem;
+  }
+
+  .footer-inner {
+    max-width: 1060px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-logo img {
+    height: 108px;
+    width: auto;
+    display: block;
+  }
+
+  .footer-copy { font-size: 0.82rem; color: var(--gray-400); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 0 1.25rem; gap: 0; }
+    .nav-links { display: none; }
+    section, #nextsteps { padding: 4rem 1.25rem; }
+    .resource-grid { grid-template-columns: 1fr; }
+  }
+  /* ── MOBILE MENU ── */
+  .nav-hamburger {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.4rem;
+    color: var(--gray-800);
+    font-size: 1.2rem;
+    margin-left: auto;
+  }
+
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: var(--nav-height);
+    left: 0; right: 0;
+    background: rgba(250, 250, 248, 0.98);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--gray-100);
+    z-index: 99;
+    padding: 1rem 1.25rem 1.5rem;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .mobile-menu.open { display: flex; }
+
+  .mobile-menu a {
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--gray-600);
+    padding: 0.65rem 0.75rem;
+    border-radius: 8px;
+    transition: color 0.2s, background 0.2s;
+  }
+
+  .mobile-menu a:hover,
+  .mobile-menu a.active { color: var(--teal-400); font-weight: 600; background: var(--gray-50); }
+  .mobile-menu a.active { font-weight: 500; }
+
+  .mobile-menu .mobile-cta {
+    margin-top: 0.5rem;
+    background: var(--teal-400);
+    color: #fff !important;
+    text-align: center;
+    font-weight: 500 !important;
+    border-radius: 8px;
+  }
+
+  .mobile-menu .mobile-cta:hover { background: var(--teal-600); }
+
+  @media (max-width: 768px) {
+    .nav-hamburger { display: flex; align-items: center; }
+  }
+
+  /* Switch to the menu button a little earlier so the longer nav never overflows */
+  @media (max-width: 900px) {
+    nav { gap: 0; }
+    .nav-links { display: none; }
+    .nav-hamburger { display: flex; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <img src="img/logo/PrimaryLogoColour.png" alt="Robots For All Logo">
+  </a>
+  <ul class="nav-links">
+    <li><a href="universaldesign.html">Universal Design</a></li>
+    <li><a href="consortium.html">Consortium</a></li>
+    <li><a href="experts.html">Experts</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="bestpractices.html" class="active">RFA Best Practices</a></li>
+    <li><a href="resources.html">Resources</a></li>
+    <li><a href="contact.html" class="nav-cta">Get in Touch</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburger" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+</nav>
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="universaldesign.html">Universal Design</a>
+  <a href="consortium.html">Consortium</a>
+  <a href="experts.html">Experts</a>
+  <a href="events.html">Events</a>
+  <a href="bestpractices.html" class="active">RFA Best Practices</a>
+  <a href="resources.html">Resources</a>
+  <a href="contact.html" class="mobile-cta">Get in Touch</a>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="container">
+    <div class="eyebrow">Overview</div>
+    <h1>Robots For All (RFA) <em>Best Practices</em></h1>
+    <p class="page-hero-sub">
+      We are developing accessibility best practices for robots. Below is a high-level overview of the topic areas we are working on. We have 109 subsections that we&rsquo;re still finalizing! In early 2027, we will run online workshops to gather feedback, and then we will publish more detail in each section. <a href="contact.html" style="color: var(--teal-600); font-weight: 500;">Get in touch</a> with us to learn more!
+    </p>
+  </div>
+</div>
+
+<!-- OVERVIEW -->
+<section id="overview" style="border-top: 1px solid var(--gray-100);">
+  <div class="container">
+    <p class="section-label">High-level overview</p>
+    <h2>Topic areas</h2>
+    <p class="section-intro">These areas draw on standards, accessibility guidelines, and accessibility research.</p>
+
+    <div class="bp-grid">
+      <div class="bp-card">
+        <h3><span class="resource-icon"><i class="fa-solid fa-eye"></i></span>Perceivable</h3>
+        <p class="bp-summary">The robot and its communication can be perceived by all users.</p>
+        <ul class="bp-list">
+          <li>Hardware is distinguishable.</li>
+          <li>Communication is multimodal.</li>
+          <li>Visual communication supports accessibility.</li>
+          <li>Auditory communication supports accessibility.</li>
+          <li>Tactile communication supports accessibility.</li>
+        </ul>
+      </div>
+
+      <div class="bp-card">
+        <h3><span class="resource-icon"><i class="fa-solid fa-hand-pointer"></i></span>Operable</h3>
+        <p class="bp-summary">The robot is easy and safe to interact with for all users.</p>
+        <ul class="bp-list">
+          <li>Privacy is respected.</li>
+          <li>Multimodal interaction is supported.</li>
+          <li>Robot parts are accessibly operable.</li>
+          <li>Interaction time is adequate.</li>
+          <li>Interactions are safe.</li>
+          <li>Interactions are adaptable.</li>
+        </ul>
+      </div>
+
+      <div class="bp-card">
+        <h3><span class="resource-icon"><i class="fa-solid fa-lightbulb"></i></span>Understandable</h3>
+        <p class="bp-summary">The robot&rsquo;s communication and operation are easy to understand for all users.</p>
+        <ul class="bp-list">
+          <li>The robot is transparent and accountable.</li>
+          <li>Communication is intelligible.</li>
+          <li>Movements and interactions are predictable.</li>
+          <li>Interaction assistance is available.</li>
+        </ul>
+      </div>
+
+      <div class="bp-card">
+        <h3><span class="resource-icon"><i class="fa-solid fa-shield-halved"></i></span>Robust</h3>
+        <p class="bp-summary">The robot adapts to ensure accessibility across assistive technology (AT) and communication preferences in different environments.</p>
+        <ul class="bp-list">
+          <li>The robot adapts to people&rsquo;s AT and communication preferences.</li>
+          <li>The robot does not reduce the accessibility of the environment.</li>
+          <li>The system around the robot is accessible and reliable.</li>
+        </ul>
+      </div>
+
+      <div class="bp-card">
+        <h3><span class="resource-icon"><i class="fa-solid fa-people-group"></i></span>Codesign</h3>
+        <p class="bp-summary">The robot is codesigned with the people it will affect.</p>
+        <ul class="bp-list">
+          <li>Representation is appropriate.</li>
+          <li>Participation is accessible.</li>
+          <li>Collaboration is respectful.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="bp-users">
+      <h3>Defining users</h3>
+      <p>The robot is easy to work with and respects the needs of different types of users, including front-end, back-end, nonconsenting users, and bystanders. This will be explored more in future work.</p>
+    </div>
+
+    <p class="bp-license">
+      This work draws on the <a href="https://www.w3.org/TR/WCAG20/" target="_blank" rel="noopener">Web Content Accessibility Guidelines (WCAG)</a> for the POUR framework and the <a href="https://doi.org/10.3390/electronics10050561" target="_blank" rel="noopener">Qbilat et al. (2021)</a> accessibility guideline proposal building on that.
+    </p>
+    <p class="bp-license" style="margin-top:1rem; border-top:none; padding-top:0;">
+      The Robots For All Best Practices are licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. The current (third) iteration was written by Eva Peet, with feedback from Marlena Fraune and Sawyer Collins. It draws upon the Robots For All Best Practices, written by Marlena Fraune, with feedback from Abena Boadi-Agyemang, Sawyer Collins, Henry Evans, Elaine Short, Hugo Sim&atilde;o, Patricia Alves-Oliveira, Atieh Taheri, Schyler VerSteeg, Rua Williams, and Jeff Witt. It draws on the first framework, <a href="https://medium.com/@aboadiag/physical-human-robot-interaction-accessibility-guidelines-phrag-87117d6cceaf" target="_blank" rel="noopener">Human-Robot Interaction Accessibility Guidelines</a> by Abena Boadi-Agyemang (CC BY-SA 4.0).
+    </p>
+
+    <div class="bp-refs">
+      <h3>References</h3>
+      <ul>
+        <li>Boadi-Agyemang, A. (2026, September 22). <em>Human-Robot Interaction Accessibility Guidelines (HRIAG)</em>. Medium. <a href="https://medium.com/@aboadiag/physical-human-robot-interaction-accessibility-guidelines-phrag-87117d6cceaf" target="_blank" rel="noopener">https://medium.com/@aboadiag/physical-human-robot-interaction-accessibility-guidelines-phrag-87117d6cceaf</a></li>
+        <li>Qbilat, M., Iglesias, A., &amp; Belpaeme, T. (2021). A proposal of accessibility guidelines for human-robot interaction. <em>Electronics, 10</em>(5), 561. <a href="https://doi.org/10.3390/electronics10050561" target="_blank" rel="noopener">https://doi.org/10.3390/electronics10050561</a></li>
+        <li>World Wide Web Consortium. (2008, December 11). <em>Web Content Accessibility Guidelines (WCAG) 2.0</em>. W3C Recommendation. <a href="https://www.w3.org/TR/WCAG20/" target="_blank" rel="noopener">https://www.w3.org/TR/WCAG20/</a></li>
+      </ul>
+    </div>
+
+    <p class="bp-stay">Stay tuned for our full version in early 2027.</p>
+  </div>
+</section>
+
+<!-- WORKSHOPS CTA -->
+<section id="external">
+  <div class="container">
+    <p class="section-label">Get involved</p>
+    <h2>Help shape the next version</h2>
+    <p class="section-intro">Interested in our early-2027 online workshops? We especially welcome accessibility experts and disabled community members.</p>
+    <a href="contact.html" class="resource-link" style="font-size:0.95rem;">Get in touch <i class="fa-solid fa-arrow-right" style="font-size:0.75em;"></i></a>
+  </div>
+</section>
+
+<!-- NEXT STEPS -->
+<section id="nextsteps">
+  <div class="container">
+    <p class="section-label">Keep exploring</p>
+    <h2>What's next for you</h2>
+    <p class="section-intro">Find out more about what Robots for All does and how to get involved.</p>
+
+    <div class="steps-grid">
+      <a href="universaldesign.html" class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-title">Universal Design</div>
+        <div class="step-desc">Understand why designing for everyone is the smart business move.</div>
+        <span class="step-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+      <a href="consortium.html" class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-title">The Consortium</div>
+        <div class="step-desc">Learn how our collaborative network operates and how to join.</div>
+        <span class="step-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+      <a href="experts.html" class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-title">Our Experts</div>
+        <div class="step-desc">Meet the researchers and accessibility specialists behind our work.</div>
+        <span class="step-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+      <a href="contact.html" class="step-card">
+        <div class="step-num">04</div>
+        <div class="step-title">Contact Us</div>
+        <div class="step-desc">Schedule a meeting to discuss how Robots for All can work for you.</div>
+        <span class="step-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo"><img src="img/logo/PrimaryLogoColour.png" alt="Robots For All Logo"></div>
+    <div class="footer-copy">© 2026 Robots for All. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+function toggleFunction() {
+  var x = document.getElementById("navDemo");
+  if (x) {
+    if (x.className.indexOf("w3-show") === -1) x.className += " w3-show";
+    else x.className = x.className.replace(" w3-show", "");
+  }
+}
+</script>
+<script>
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => {
+  const isOpen = mobileMenu.classList.toggle('open');
+  hamburger.innerHTML = isOpen
+    ? '<i class="fa-solid fa-xmark"></i>'
+    : '<i class="fa-solid fa-bars"></i>';
+});
+mobileMenu.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    mobileMenu.classList.remove('open');
+    hamburger.innerHTML = '<i class="fa-solid fa-bars"></i>';
+  });
+});
+</script>
+</body>
+</html>
